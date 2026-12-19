@@ -206,7 +206,7 @@ See the `docs/` folder for:
 
 ---
 
-## 7. Notes on scope and honesty for the viva
+## 7. Notes on scope 
 
 - This is a college-project-grade system: authentication and RBAC are real and
   enforced server-side, but production hardening (rate limiting, refresh tokens,
