@@ -161,7 +161,7 @@ Administrator accounts can only be created by seeding or directly in the databas
 
 ---
 
-## 5. Demonstrating the offline-first behaviour (for viva)
+## 5. Demonstrating the offline-first behaviour 
 
 **A. Offline in the browser (IndexedDB queue):**
 1. Log in as a Citizen, open DevTools → Network tab → set to "Offline" (or turn off Wi-Fi).
