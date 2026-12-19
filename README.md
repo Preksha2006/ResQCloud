@@ -197,11 +197,11 @@ See the `docs/` folder for:
 - `docs/VIVA_QA.md` — common viva questions with model answers
 - `docs/DATABASE_SCHEMA.md` — entity relationship explanation
 
+## Project Documentation
+
 ### Project Presentation
 
-[View ResQCloud Project Presentation](docs/ResQCloud_Project_Presentation.pptx)
-
----
+📊 [View ResQCloud Project PPT](docs/ResQCloud-PPT.pptx)
 
 ## 7. Notes on scope 
 
