@@ -1,218 +1,374 @@
-# ResQCloud
-
+# 🚨 ResQCloud
 ### AI-Assisted Disaster Incident Management and Coordination Platform
 
-ResQCloud is a full-stack web-based disaster incident management platform designed to streamline emergency reporting, incident prioritization and responder coordination.
+ResQCloud is a full-stack, web-based disaster incident management platform designed to streamline emergency reporting, incident prioritization, monitoring and responder coordination.
 
-The platform provides a centralized environment where citizens can report emergencies, responders can manage incidents, and administrators can monitor incident activities through a unified dashboard.
+The platform provides a centralized environment where citizens can report emergency incidents, responders can manage incidents, and administrators can monitor and coordinate activities through a unified dashboard.
 
 By integrating modern web technologies, database management, map-based visualization and machine learning, ResQCloud aims to support faster and more organized disaster incident management.
 
-### Key Highlights
+---
 
-- Citizen emergency incident reporting.
-- Role-based access for citizens, responders and administrators.
-- AI-assisted incident priority classification.
-- Map-based incident visualization.
-- Incident tracking and management.
-- Centralized administrator dashboard.
-- REST API-based frontend and backend communication.
+## 📌 Table of Contents
 
-## 1. Project structure
+- About the Project
+- Problem Statement
+- Objectives
+- Key Features
+- Technology Stack
+- Machine Learning Component
+- System Architecture
+- Project Structure
+- Installation and Setup
+- API Documentation
+- Project Presentation
+- Team Members
+- Future Scope
 
-```
-resqcloud/
-├── frontend/            React + Vite + Tailwind + IndexedDB + Leaflet
-│   └── src/{components,pages,services,hooks,utils}
-├── backend/              FastAPI + SQLAlchemy + PostgreSQL + JWT + AI (scikit-learn)
-│   └── app/{models,schemas,routers,services,ai,database,utils}
-├── edge/                 Local FastAPI + SQLite offline node + sync engine
-├── database/schema.sql   Raw PostgreSQL schema (reference)
+---
+
+## 🎯 Problem Statement
+
+During emergencies and disasters, managing incident information and coordinating response activities can be challenging.
+
+Information may be scattered across different communication channels, making it difficult to monitor incidents, identify urgent situations and coordinate responders effectively.
+
+ResQCloud aims to address these challenges through a centralized incident management platform.
+
+---
+
+## 💡 Project Objectives
+
+- Provide a centralized platform for emergency incident reporting.
+- Enable role-based access for citizens, responders and administrators.
+- Assist in incident prioritization using machine learning.
+- Provide map-based visualization of incident locations.
+- Support incident monitoring and status tracking.
+- Improve coordination between different user roles.
+- Maintain structured incident information through a database.
+
+---
+
+## ✨ Key Features
+
+### 1. Citizen Module
+- Citizen registration and login.
+- Emergency incident reporting.
+- Submission of incident details.
+- Tracking of reported incidents.
+
+### 2. Responder Module
+- Responder authentication.
+- Incident viewing and management.
+- Incident status updates.
+- Support for emergency response coordination.
+
+### 3. Administrator Module
+- Centralized incident monitoring.
+- User and incident management.
+- Dashboard-based monitoring.
+- Overview of reported emergencies.
+
+### 4. AI-Assisted Incident Prioritization
+- Analysis of incident descriptions.
+- Text-based feature extraction.
+- Machine-learning-assisted priority classification.
+- Support for identifying potentially urgent incidents.
+
+### 5. Map-Based Visualization
+- Interactive map integration.
+- Geographical visualization of reported incidents.
+- Location-based incident monitoring.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript |
+| Frontend Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| Database ORM | SQLAlchemy |
+| Database Fallback | SQLite |
+| Authentication | JWT |
+| Password Security | bcrypt / password hashing |
+| Machine Learning | Scikit-learn |
+| Text Processing | TF-IDF |
+| Classification Algorithm | Logistic Regression |
+| Text Similarity | Cosine Similarity |
+| Maps | Leaflet, OpenStreetMap |
+| API Communication | Axios |
+| API Testing | FastAPI Swagger UI |
+
+---
+
+## 🤖 Machine Learning Component
+
+ResQCloud incorporates a machine-learning component to assist with incident priority classification.
+
+### Technologies Used
+
+**1. TF-IDF (Term Frequency–Inverse Document Frequency)**
+
+Converts incident descriptions into numerical feature representations that can be processed by machine-learning algorithms.
+
+**2. Logistic Regression**
+
+A supervised machine-learning classification algorithm used to predict incident priority categories from text features.
+
+**3. Cosine Similarity**
+
+Measures similarity between text representations and can support text comparison and duplicate detection.
+
+### Example Workflow
+
+1. A citizen submits an incident description.
+2. The text is processed using TF-IDF.
+3. The classification model analyses the extracted features.
+4. The system generates a priority prediction.
+5. The prediction assists incident management and prioritization.
+
+*Note: Machine-learning predictions are intended as decision support and should not replace decisions made by authorized emergency personnel.*
+
+---
+
+## 🏗️ System Architecture
+
+ResQCloud follows a client-server architecture.
+
+### Application Workflow
+
+**Frontend → Backend API → Application Logic → Database**
+
+- **Frontend:** React provides the user interface.
+- **API Layer:** FastAPI handles client requests.
+- **Application Layer:** Python processes application logic and machine-learning functionality.
+- **Database Layer:** PostgreSQL stores structured application information.
+- **Mapping Layer:** Leaflet and OpenStreetMap support geographical visualization.
+
+---
+
+## 📂 Project Structure
+
+```text
+ResQCloud/
+│
+├── backend/
+│   ├── app/
+│   │   ├── ai/
+│   │   ├── data/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── routers/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── main.py
+│   │   └── seed.py
+│   │
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── database/
+│
+├── docs/
+│   └── ResQCloud-PPT.pptx
+│
+├── edge/
+│
 ├── .env.example
-└── docs/                 API docs, architecture, offline-sync & AI explainers, viva Q&A
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 2. Technology stack
+## ⚙️ Installation and Setup
 
-| Layer      | Technology |
-|------------|------------|
-| Frontend   | React, Vite, JavaScript, Tailwind CSS, IndexedDB (`idb`), React Router, Axios, Leaflet/OpenStreetMap |
-| Backend    | Python, FastAPI, SQLAlchemy, PostgreSQL, JWT (python-jose + passlib/bcrypt) |
-| AI         | Python, scikit-learn (TF-IDF + Logistic Regression, cosine similarity) |
-| Edge       | Python, FastAPI, SQLite, `requests`-based sync engine |
-| Cloud/Infra| PostgreSQL |
-| Maps       | OpenStreetMap tiles + Leaflet (no paid Google Maps API) |
+### Prerequisites
 
----
+Install the following:
 
-## 3. Run everything locally
+- Python 3.12
+- Node.js 18 or above
+- npm
+- Git
+- PostgreSQL (if using PostgreSQL instead of the configured SQLite fallback)
 
-### 3.1 Prerequisites
-- Python 3.11+ (3.10+ generally works)
-- Node.js 18+
-- PostgreSQL 14+ (optional — see note below)
-
-### 3.2 Install everything
+### Step 1: Clone the Repository
 
 ```bash
-# Backend
-cd resqcloud/backend
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+git clone https://github.com/Preksha2006/ResQCloud.git
+```
+
+```bash
+cd ResQCloud
+```
+
+### Step 2: Backend Setup
+
+Open a terminal:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+py -3.12 -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
-
-# Edge server (separate lightweight requirements file)
-cd ../edge
-pip install -r requirements.txt
-
-# Frontend
-cd ../frontend
-npm install
 ```
 
-### 3.3 Start PostgreSQL
+### Step 3: Configure Environment Variables
 
-**Option A — you already have PostgreSQL installed:**
-```bash
-psql -U postgres -c "CREATE USER resqcloud WITH PASSWORD 'resqcloud';"
-psql -U postgres -c "CREATE DATABASE resqcloud OWNER resqcloud;"
-```
+Go back to the project root.
 
-**Option B — skip PostgreSQL entirely:** The backend automatically falls back to a
-local SQLite file (`backend/resqcloud_local.db`) if it can't connect to
-`DATABASE_URL` at startup. This is the fastest way to demo the project and is exactly
-what was used to build and test this project. Nothing else changes — same API, same
-behaviour, same AI features.
+Copy `.env.example` to `.env` and configure the required environment variables according to the example file.
 
-### 3.4 Set environment variables
+Do not commit your actual `.env` file or expose database credentials.
 
-```bash
-cd resqcloud
-cp .env.example .env
-# edit .env if you changed any ports/passwords
-export $(grep -v '^#' .env | xargs)   # Linux/macOS — or use `set -a; source .env; set +a`
-```
+### Step 4: Initialize Database
 
-### 3.5 Seed the database with demo accounts and sample incidents
+Configure the database connection according to the project configuration.
+
+The backend includes a SQLite fallback when PostgreSQL is unavailable, provided the fallback is enabled in the application configuration.
+
+### Step 5: Seed Initial Data
+
+From the backend directory, execute:
 
 ```bash
-cd resqcloud/backend
 python -m app.seed
 ```
 
-This prints the demo login credentials (see section 6) and is safe to re-run — it
-skips seeding if users already exist.
+### Step 6: Start Backend Server
 
-### 3.6 Start the backend (Cloud API)
+From the backend directory:
 
 ```bash
-cd resqcloud/backend
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-Visit http://localhost:8000/docs for interactive Swagger API docs.
 
-### 3.7 Start the Edge server
+Backend API:
 
-Run this **from the project root** (`resqcloud/`), not from inside `edge/`, so the
-`edge` package resolves correctly:
+http://localhost:8000
+
+Interactive API documentation:
+
+http://localhost:8000/docs
+
+### Step 7: Frontend Setup
+
+Open another terminal:
 
 ```bash
-cd resqcloud
-uvicorn edge.main:app --host 0.0.0.0 --port 9000 --reload
+cd frontend
 ```
-Visit http://localhost:9000/docs. The edge server automatically attempts to sync to
-the cloud API every 20 seconds in the background (configurable via
-`EDGE_SYNC_INTERVAL_SECONDS`).
 
-### 3.8 Start the frontend
+Install dependencies:
 
 ```bash
-cd resqcloud/frontend
+npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
-Visit http://localhost:5173.
+
+Frontend:
+
+http://localhost:5173
 
 ---
 
-## 4. Demo login credentials
+## 📡 API Documentation
 
-Created automatically by `python -m app.seed`:
+ResQCloud uses FastAPI to provide REST API endpoints for frontend-backend communication.
 
-| Role       | Email                       | Password       |
-|------------|------------------------------|----------------|
-| Admin      | admin@resqcloud.com          | Admin@123      |
-| Responder  | responder1@resqcloud.com     | Responder@123  |
-| Responder  | responder2@resqcloud.com     | Responder@123  |
-| Citizen    | citizen1@resqcloud.com       | Citizen@123    |
-| Citizen    | citizen2@resqcloud.com       | Citizen@123    |
+Interactive API documentation is available through Swagger UI:
 
-You can also register new Citizen/Responder accounts from the app's Register page.
-Administrator accounts can only be created by seeding or directly in the database
-(by design — a real system would not let anyone self-register as Admin).
+http://localhost:8000/docs
+
+This interface allows developers to explore and test available API endpoints.
 
 ---
 
-## 5. Demonstrating the offline-first behaviour 
+## 📊 Project Presentation
 
-**A. Offline in the browser (IndexedDB queue):**
-1. Log in as a Citizen, open DevTools → Network tab → set to "Offline" (or turn off Wi-Fi).
-2. Go to "Report Emergency", fill the form, submit. The header will show an
-   **Offline Mode** pill with a pending-report count, and the form confirms the
-   report was "saved offline."
-3. Turn the network back on. Within ~15 seconds (or immediately on the browser's
-   `online` event), the app automatically pushes the queued report to the Cloud API.
-   The Offline indicator switches to "Synced."
+The complete project presentation includes the project introduction, architecture, implementation details, technologies and application screenshots.
 
-**B. Offline via the Edge server (simulating a relief camp with zero internet):**
-1. Stop the backend (`Ctrl+C` on the `uvicorn app.main:app` process) to simulate a
-   total internet outage.
-2. The Edge server is still running and fully usable: `POST /api/edge/incidents`
-   (or build a simple local form against it) still saves reports to
-   `edge/edge_local.db` instantly.
-3. Check `GET /api/edge/sync-status` — `local_counts` shows `PENDING` reports and
-   `cloud_online: false`.
-4. Restart the backend. Within `EDGE_SYNC_INTERVAL_SECONDS` (default 20s), the edge
-   server's background thread detects the cloud is back and pushes everything via
-   `POST /api/sync/incidents`. You can also trigger this instantly with
-   `POST /api/edge/sync-now`.
-5. As Admin, open **Sync Monitor** in the dashboard to see the sync records with
-   `source: edge`.
-
-**Duplicate-sync safety:** every offline report carries a `client_uuid` generated on
-the device. If the same batch is sent to `/api/sync/incidents` twice (e.g. a flaky
-retry), the backend detects the existing `client_uuid` and returns
-`DUPLICATE_SKIPPED` instead of creating a second incident.
+📑 **[View ResQCloud Project Presentation](docs/ResQCloud-PPT.pptx)**
 
 ---
 
-## 6. More documentation
+## 👩‍💻 Team Members
 
-See the `docs/` folder for:
-- `docs/API_DOCUMENTATION.md` — full REST API reference
-- `docs/ARCHITECTURE.md` — system architecture, data flow diagrams
-- `docs/OFFLINE_SYNC.md` — deep dive on the offline-sync design
-- `docs/AI_MODULES.md` — how the priority classifier & duplicate detector work
-- `docs/VIVA_QA.md` — common viva questions with model answers
-- `docs/DATABASE_SCHEMA.md` — entity relationship explanation
+Developed as an academic project at **Vishwakarma Institute of Technology (VIT), Pune**.
 
-## Project Documentation
+| Name | Roll Number |
+|---|---:|
+| Nandini Sachin Jaiswal | 75 |
+| Ashwini Eknath Dhote | 76 |
+| Pranav Ravindra Patil | 77 |
+| Preksha Abhijeet Tharwal | 79 |
 
-### Project Presentation
+**Department:** Computer Engineering (Software Engineering)
 
-📊 [View ResQCloud Project PPT](docs/ResQCloud-PPT.pptx)
+**Project Guide:** Prof. Madhura E. Sanap
 
-## 7. Notes on scope 
+---
 
-- This is a college-project-grade system: authentication and RBAC are real and
-  enforced server-side, but production hardening (rate limiting, refresh tokens,
-  email verification, HTTPS termination, audit logging) is intentionally out of
-  scope and can be named as "future work" if asked.
-- The AI priority classifier is trained on a small, hand-curated dataset (~48
-  labeled examples) bundled in `backend/app/ai/training_data.py` — this is by
-  design for a reproducible demo, not a production-scale model. It combines a
-  real scikit-learn model with an explainable keyword-boost safety rule, which is
-  a legitimate and common hybrid pattern in real triage systems.
-- The "Edge" node is a second ordinary FastAPI process, not special hardware —
-  per the project brief, this is intentionally software-only.
+## 🚀 Future Scope
+
+- Integration with authorized emergency-response services.
+- Improved machine-learning models using larger verified datasets.
+- Real-time emergency notifications.
+- Advanced incident analytics and reporting.
+- Enhanced system scalability and cloud deployment.
+- Integration with verified weather and disaster information sources.
+
+---
+
+## 🔐 Security and Scope
+
+ResQCloud is an academic software project prototype.
+
+It demonstrates incident reporting, role-based access, incident management and AI-assisted prioritization.
+
+The platform is not an official emergency-response service and should not be considered a replacement for government emergency numbers or disaster-management authorities.
+
+---
+
+## 📜 License
+
+No open-source license has currently been specified.
+
+Please contact the project contributors for permission before reusing or distributing the project.
+
+---
+
+### ⭐ If you find this project interesting, consider starring the repository!
+
+**GitHub Repository:**  
+https://github.com/Preksha2006/ResQCloud
