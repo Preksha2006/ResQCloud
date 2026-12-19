@@ -1,29 +1,22 @@
 # ResQCloud
 
-**An Offline-First Cloud-Edge Platform for Disaster Response and Emergency Coordination**
+### AI-Assisted Disaster Incident Management and Coordination Platform
 
-ResQCloud is a full-stack project, that lets citizens report
-emergencies (flood, fire, earthquake, cyclone, landslide, accident, medical, etc.),
-lets emergency responders act on them, and gives administrators a live coordination
-dashboard — **and keeps working even when the internet connection drops**, which is
-exactly when disaster-response systems are needed most.
+ResQCloud is a full-stack web-based disaster incident management platform designed to streamline emergency reporting, incident prioritization and responder coordination.
 
-```
-NORMAL MODE:
-Citizen/Responder → Web App → Cloud API (FastAPI) → PostgreSQL → Admin Dashboard
+The platform provides a centralized environment where citizens can report emergencies, responders can manage incidents, and administrators can monitor incident activities through a unified dashboard.
 
-OFFLINE MODE:
-Citizen/Responder → Offline Web App (IndexedDB) / Edge Server (SQLite) → Local Storage
+By integrating modern web technologies, database management, map-based visualization and machine learning, ResQCloud aims to support faster and more organized disaster incident management.
 
-WHEN INTERNET RETURNS:
-Local Data → Synchronization Engine → Cloud API → Cloud Database → Admin Dashboard
-```
+### Key Highlights
 
-This is a **software-only** project — no Arduino, Raspberry Pi, GPS hardware, or any
-physical device is required. "Edge" here means a second, ordinary FastAPI server you
-can run on any laptop, simulating a local control room / relief camp node.
-
----
+- Citizen emergency incident reporting.
+- Role-based access for citizens, responders and administrators.
+- AI-assisted incident priority classification.
+- Map-based incident visualization.
+- Incident tracking and management.
+- Centralized administrator dashboard.
+- REST API-based frontend and backend communication.
 
 ## 1. Project structure
 
